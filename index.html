@@ -180,6 +180,14 @@
   .service-points li::before{content:"";width:7px;height:7px;background:var(--gold-bright);flex:none;position:relative;top:-2px;transform:rotate(45deg)}
   .service-links{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
   .service-note{font-size:13px;color:#9db4c8;margin-top:20px;position:relative;z-index:1}
+  /* security */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+  .flow-step{border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px;background:#fff}
+  .flow-step .num{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;color:var(--gold);font-size:13px;letter-spacing:.24em}
+  .flow-step h3{font-size:16.5px;font-weight:900;margin:8px 0 6px}
+  .flow-step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+  .sec-sub{font-size:20px;font-weight:900;margin:54px 0 22px;color:var(--ink)}
+  .sec-note{font-size:13.5px;color:var(--muted);margin-top:26px;max-width:860px}
   /* works */
   .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .work-card{border:1px solid var(--line);border-radius:var(--radius);padding:38px 32px;background:#fff;display:flex;flex-direction:column;gap:14px}
@@ -248,7 +256,7 @@
   @media (max-width:960px){
     .hero-facts{grid-template-columns:repeat(2,1fr)}
     .hero-fact{padding-left:0}
-    .pillars,.works-grid{grid-template-columns:1fr}
+    .pillars,.works-grid,.flow{grid-template-columns:1fr}
     .biz-row{grid-template-columns:1fr;gap:18px;padding:36px 30px}
     .company-grid,.contact-band{grid-template-columns:1fr}
     .service-panel{padding:44px 30px}
@@ -290,6 +298,7 @@
       <a href="#about">私たちについて</a>
       <a href="#business">事業内容</a>
       <a href="#service">サービス</a>
+      <a href="#security">セキュリティ点検</a>
       <a href="#news">お知らせ</a>
       <a href="#company">会社概要</a>
       <a class="nav-cta" href="#contact">お問い合わせ</a>
@@ -401,6 +410,25 @@
       <div class="biz-row reveal">
         <div class="biz-num">02</div>
         <div>
+          <h3>セキュリティ点検パッケージ</h3>
+          <p class="biz-en">Security Assessment Package</p>
+          <p class="desc">決済を扱う小規模Webサービスを対象に、コードの実査と公開側の実測を組み合わせて、課金・解放・認証まわりの安全性を点検するパッケージです。自社サービスで実際に行った監査と是正の進め方を型にした、運営者の立場からの実務点検です。</p>
+          <p class="desc" style="margin-top:12px"><a href="#security">セキュリティ点検の詳細を見る</a></p>
+        </div>
+        <div class="biz-fields">
+          <h4>点検の観点</h4>
+          <ul>
+            <li>認証・セッション</li>
+            <li>課金・解放ロジック</li>
+            <li>決済（Stripe）の署名検証・金額改ざん耐性</li>
+            <li>是正の実装と再検証（是正プラン）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="biz-row reveal">
+        <div class="biz-num">03</div>
+        <div>
           <h3>映像コンテンツ事業</h3>
           <p class="biz-en">Video &amp; Content Production</p>
           <p class="desc">映像、動画等のコンテンツの企画、制作、編集、配信及び販売を行います。SNS向けの短尺動画シリーズを中心に、キャラクターデザインから配信運用まで、世界観のあるコンテンツを継続的に制作・配信しています。</p>
@@ -443,6 +471,89 @@
           <a class="btn btn-ghost" href="https://arktech-store.com" target="_blank" rel="noopener">試験一覧を見る</a>
         </div>
         <p class="service-note">※「資格合格サポート」は ArkTech合同会社が運営する独立した学習支援サービスです。各資格試験の主催団体・認定団体とは関係がなく、掲載内容は当社が独自に作成・編集したものです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="soft" id="security">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Security</p>
+        <h2>小規模Webサービス向けセキュリティ点検</h2>
+        <p>決済を扱う小規模Webサービスを対象に、コードの実査と公開側の実測を組み合わせて、課金・解放・認証まわりの安全性を点検するパッケージです。自社サービス「資格合格サポート」（Next.js／Supabase／Stripe）に対して実際に行った監査と、その後の是正・再検証までの一連の進め方を、再現可能な手順として型にしました。</p>
+      </div>
+
+      <h3 class="sec-sub reveal">対象サービス</h3>
+      <p class="reveal" style="max-width:860px;margin:0">Next.js／Supabase／Stripe など、自社サービスと同系統の技術構成で、決済・会員機能を持つ小規模なWebサービスが対象です。買い切りの単品販売、パック販売、サブスクリプションのいずれの形態にも対応します。対象に当たるかどうかは、まずお問い合わせの際に確認します。</p>
+
+      <h3 class="sec-sub reveal">点検項目</h3>
+      <div class="pillars" style="margin-top:0">
+        <div class="pillar reveal">
+          <p class="num">01</p>
+          <h3>認証・セッション</h3>
+          <p>身元の検証がすべてサーバー側で行われているか、セッションCookieの属性が適切かを確認します。</p>
+        </div>
+        <div class="pillar reveal">
+          <p class="num">02</p>
+          <h3>課金・解放ロジック</h3>
+          <p>未購入の状態でAPIを直接呼んでも、無料範囲を超えるデータが返らないかを実測を含めて確認します。</p>
+        </div>
+        <div class="pillar reveal">
+          <p class="num">03</p>
+          <h3>決済の安全性</h3>
+          <p>StripeのWebhook署名検証の有無、金額・商品がサーバー側でのみ決まる作りになっているかを確認します。</p>
+        </div>
+        <div class="pillar reveal">
+          <p class="num">04</p>
+          <h3>復元コード等の総当たり耐性</h3>
+          <p>復元コード・引き継ぎコード類の推測困難さ、総当たり対策、有効化台数の上限管理を確認します。</p>
+        </div>
+        <div class="pillar reveal">
+          <p class="num">05</p>
+          <h3>データベースのアクセス制限</h3>
+          <p>SupabaseのRLSが有効化されているか、公開されているキーで機微なデータが読めないことを実測します。</p>
+        </div>
+        <div class="pillar reveal">
+          <p class="num">06</p>
+          <h3>公開側の実測</h3>
+          <p>本番サイトのセキュリティヘッダーとTLSの設定を実測し、公開側から見える状態を確認します。</p>
+        </div>
+      </div>
+
+      <h3 class="sec-sub reveal">プラン</h3>
+      <div class="pillars" style="margin-top:0">
+        <div class="pillar reveal">
+          <p class="num">Plan A</p>
+          <h3>点検のみ</h3>
+          <p>チェックリストに基づく点検（コード実査＋公開側の実測）と、深刻度つき報告書の提出・説明までを行います。是正は自社で行いたい場合に。</p>
+        </div>
+        <div class="pillar reveal">
+          <p class="num">Plan B</p>
+          <h3>点検＋是正</h3>
+          <p>点検に加え、合意した指摘の是正実装（修正PRの作成）と、本番反映後の再検証までを行います。本番への反映は、お客様の承認後に限ります。</p>
+        </div>
+        <div class="pillar reveal">
+          <p class="num">Plan C</p>
+          <h3>定期見守り</h3>
+          <p>初回の点検を受けたサービスを対象に、定期的な再点検と差分報告を行います。決済まわりの大きな変更時のスポット点検も含みます。</p>
+        </div>
+      </div>
+      <p class="sec-note reveal">価格は、対象サービスの規模と点検範囲に応じて個別にご案内します。まずはお問い合わせください。</p>
+
+      <h3 class="sec-sub reveal">導入の流れ</h3>
+      <div class="flow reveal">
+        <div class="flow-step"><p class="num">STEP 1</p><h3>お問い合わせ</h3><p>サービスの概要と技術構成をお聞きし、対象に当たるかを確認します。</p></div>
+        <div class="flow-step"><p class="num">STEP 2</p><h3>ヒアリングと対象確定</h3><p>点検範囲とプランを確定し、進め方と日程、秘密保持の取り決めを合意します。</p></div>
+        <div class="flow-step"><p class="num">STEP 3</p><h3>点検実施</h3><p>チェックリストに沿って、コードの実査と公開側の実測を行います。点検は読み取り専用で、本番への変更は行いません。</p></div>
+        <div class="flow-step"><p class="num">STEP 4</p><h3>報告書の提出</h3><p>指摘事項（深刻度つき）と推奨アクションをまとめた報告書を提出し、ご説明します。</p></div>
+        <div class="flow-step"><p class="num">STEP 5</p><h3>是正と再検証</h3><p>是正プランの場合、合意した指摘の修正PRを作成し、お客様の承認・本番反映後に再検証します。</p></div>
+        <div class="flow-step"><p class="num">STEP 6</p><h3>完了報告</h3><p>実施内容、是正結果、再検証結果と、未確認の範囲や残る推奨アクションを報告して終了します。</p></div>
+      </div>
+
+      <p class="sec-note reveal">※ 本パッケージは、専門の診断事業者による網羅的な脆弱性診断ではなく、自社で決済付きWebサービスを実際に運営し、監査と是正を自ら行った立場からの「実務点検」です。点検は、点検時点・点検範囲で確認できた範囲の報告であり、脆弱性が存在しないことの保証ではありません。確認できなかった範囲は、報告書に未確認として明示します。</p>
+      <div class="reveal" style="margin-top:30px">
+        <a class="btn btn-navy" href="mailto:info@arkteckgk.com?subject=%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E7%82%B9%E6%A4%9C%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%EF%BC%88ArkTech%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%EF%BC%89">セキュリティ点検のお問い合わせ</a>
       </div>
     </div>
   </section>
@@ -567,6 +678,7 @@
         <a href="#about">私たちについて</a>
         <a href="#business">事業内容</a>
         <a href="#service">サービス</a>
+        <a href="#security">セキュリティ点検</a>
         <a href="#news">お知らせ</a>
         <a href="#company">会社概要</a>
         <a href="#contact">お問い合わせ</a>
